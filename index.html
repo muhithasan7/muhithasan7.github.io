@@ -1,88 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhit | CSE Student</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b101a">
+<meta name="description" content="Muhit Hasan — Computer Science & Engineering student at Daffodil International University.">
+<title>Muhit Hasan | Portfolio</title>
+<link rel="stylesheet" href="style.css">
 <style>
-  :root { color-scheme: light; --bg:#eef3f1; --ink:#12272b; --soft:#48605f; --accent:#0b6e69; --panel:#12272b; --code:#d5ece6; --line:#c3d3cf; }
-  @media (prefers-color-scheme: dark) {
-    :root { color-scheme: dark; --bg:#0f1d20; --ink:#e6f0ed; --soft:#a3bab6; --accent:#5fd0c2; --panel:#081315; --code:#d5ece6; --line:#2a4245; }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font: 1.05rem/1.65 'Bricolage Grotesque', sans-serif; }
-  .wrap { max-width: 880px; margin: auto; padding: 0 20px; }
-  nav { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 24px; }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  header { padding: 64px 0; display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; }
-  h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1.05; }
-  pre { background: var(--panel); color: var(--code); padding: 24px; border-radius: 10px; overflow-x: auto; font: .9rem/1.8 'Fira Code', monospace; }
-  section { border-top: 1px solid var(--line); padding: 48px 0; }
-  h2 { margin-bottom: 16px; }
-  ul { list-style: none; }
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skills li { border: 1px solid var(--accent); border-radius: 6px; padding: 6px 14px; }
-  .projects li { margin-bottom: 18px; }
-  p, .projects li { color: var(--soft); }
-  .projects strong { display: block; color: var(--ink); }
-  footer { padding: 24px 0; border-top: 1px solid var(--line); }
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:32px;align-items:start}
+.project-card + .project-card{margin-top:18px}.project-card h3{font-size:clamp(23px,3vw,30px);line-height:1.16;letter-spacing:-.035em;margin:8px 0 14px}
+.project-card p{color:var(--muted);margin:0 0 18px}.project-card .project-type{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em;margin:0}
+.project-tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.project-tags span{border:1px solid #3b5279;background:#15233a;color:#b9d1ff;font-size:13px;padding:4px 9px;border-radius:5px}
+.project-card .project-actions{display:flex;gap:12px;flex-wrap:wrap}.project-features{border-left:1px solid var(--line);padding-left:26px}.project-features h4{font-size:16px;margin:0 0 12px}.project-features ul{margin:0;padding-left:19px;color:var(--muted);font-size:15px}.project-features li{margin-bottom:8px}.project-card .project-note{font-size:13px;margin:14px 0 0}
+@media(max-width:700px){.project-card{grid-template-columns:1fr;gap:24px}.project-features{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <header>
-    <div>
-      <h1>Hi, I’m Muhit.</h1>
-      <p>CSE student at Daffodil International University, learning to build software.</p>
-    </div>
-<pre>#include &lt;stdio.h&gt;
-
-int main(void) {
-    printf("Hello, I am Muhit!");
-    return 0;
-}</pre>
-  </header>
-
-  <section id="about">
-    <h2>About me</h2>
-    <p>I enjoy programming and problem solving. My goal is to become a skilled software developer by building real projects and learning every day.</p>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul class="skills">
-      <li>C programming</li>
-      <li>Problem solving</li>
-      <li>HTML &amp; CSS</li>
-      <li>Teamwork</li>
-    </ul>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <ul class="projects">
-      <li><strong>Patient Ticket System</strong>Hospital ticket and queue demo made with HTML, CSS and JavaScript.
-        <a href="patient-tickets.html">Live demo</a></li>
-    </ul>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:yourname@example.com">yourname@example.com</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/">your profile link</a></p>
-  </section>
-
-  <footer>© 2026 Muhit</footer>
+<header class="header">
+<div class="nav-shell">
+<a class="brand" href="#home" aria-label="Muhit Hasan — home"><span class="monogram">MH<span>.</span></span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+<nav id="navigation" aria-label="Main navigation">
+<a href="#home" class="active">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+</nav>
+<a class="nav-cta" href="#contact">Contact</a>
 </div>
+</header>
+<main>
+<section id="home" class="hero shell">
+<div class="hero-copy">
+<p class="eyebrow"><span class="rule"></span> PERSONAL PORTFOLIO</p>
+<h1>Muhit<br><span>Hasan.</span></h1>
+<p class="role">Computer Science &amp; Engineering Student</p>
+<p class="intro">Currently studying at Daffodil International University.</p>
+<div class="actions"><a href="#about" class="button primary">Explore my profile</a><a href="#education" class="button secondary">My education</a></div>
+<div class="identity"><span class="identity-dot"></span> Undergraduate student <span class="small-separator"></span> CSE</div>
+</div>
+<div class="portrait-wrap">
+<div class="portrait-frame"><img src="portrait.webp" alt="Portrait of Muhit Hasan in a navy suit" width="1086" height="1448"><div class="portrait-gradient"></div></div>
+<div class="portrait-caption"><span>Muhit Hasan</span><span>DIU · CSE</span></div>
+</div>
+</section>
+<div class="divider shell"></div>
+<section id="about" class="section shell about">
+<div><p class="eyebrow"><span class="rule"></span> ABOUT ME</p><h2>Building a foundation<br> in technology.</h2></div>
+<div class="about-body"><p>I am Muhit Hasan, an undergraduate Computer Science &amp; Engineering student at Daffodil International University, with an interest in programming, software development and problem-solving.</p><p>I am developing my technical foundation through academic coursework and continuous learning, with a focus on strengthening my understanding of data structures, algorithms and web technologies. I aim to apply what I learn to practical projects and grow as a computer science professional.</p></div>
+</section>
+<section id="education" class="section shell">
+<p class="eyebrow"><span class="rule"></span> EDUCATION</p><h2>My academic journey.</h2>
+<article class="edu-card"><div class="edu-mark" aria-hidden="true">DIU</div><div class="edu-content"><p class="muted">Undergraduate studies</p><h3>Daffodil International University</h3><p>Computer Science &amp; Engineering</p></div><span class="status"><span class="identity-dot"></span> Currently studying</span></article>
+</section>
+<section id="skills" class="section shell compact">
+<p class="eyebrow"><span class="rule"></span> SKILLS</p><h2>Skills &amp; interests.</h2>
+<p class="skills-intro">Technical areas I am developing through study and practice.</p>
+<div class="skills-grid">
+<article class="skill-card"><span class="skill-symbol">C</span><h3>C Programming</h3><p>Programming fundamentals</p></article>
+<article class="skill-card"><span class="skill-symbol">C++</span><h3>C++</h3><p>Programming and logic</p></article>
+<article class="skill-card"><span class="skill-symbol">Py</span><h3>Python</h3><p>Programming fundamentals</p></article>
+<article class="skill-card"><span class="skill-symbol">&lt;/&gt;</span><h3>HTML &amp; CSS</h3><p>Web development</p></article>
+<article class="skill-card"><span class="skill-symbol">DSA</span><h3>Data Structures &amp; Algorithms</h3><p>Computational foundations</p></article>
+<article class="skill-card"><span class="skill-symbol">PS</span><h3>Problem Solving</h3><p>Logical and analytical thinking</p></article>
+</div>
+</section>
+<section id="projects" class="section shell compact">
+<p class="eyebrow"><span class="rule"></span> PROJECTS</p><h2>Selected work.</h2>
+<article class="project-card">
+<div>
+<p class="project-type">Academic Project · C Programming</p>
+<h3>Patient Ticket Management System</h3>
+<p>A command-line application demonstrating how data structures can organize patient tickets, manage routine and priority queues, and maintain visit records.</p>
+<div class="project-tags"><span>C</span><span>Queue</span><span>Priority Queue</span><span>Hash Table</span><span>Linked List</span><span>Stack</span><span>BST</span></div>
+<div class="project-actions"><a class="button primary" href="patient-ticket-demo.html">Live Demo</a><a class="button secondary" href="patient-ticket.c" download="patient-ticket.c">Download source code</a></div>
+<p class="project-note">Academic simulation; not intended for clinical use. Data is stored in memory during execution.</p>
+</div>
+<div class="project-features"><h4>Key features</h4><ul>
+<li>Generate unique patient ticket IDs</li>
+<li>Handle routine tickets in FIFO order</li>
+<li>Prioritize urgent and critical tickets with a max heap</li>
+<li>Look up active tickets using a hash table</li>
+<li>Track visit history and sort tickets by patient name</li>
+<li>Undo the last service action using a stack</li>
+</ul></div>
+</article>
+<article class="project-card">
+<div>
+<p class="project-type">Academic Project · C Programming</p>
+<h3>Student Mark Organizer</h3>
+<p>A menu-driven C application for organizing student records, calculating grades, ranking academic performance, and retrieving and updating marks using fundamental searching and sorting algorithms.</p>
+<div class="project-tags"><span>C</span><span>Structures</span><span>Arrays</span><span>Linear Search</span><span>Binary Search</span><span>Bubble Sort</span><span>Selection Sort</span></div>
+<div class="project-actions"><a class="button primary" href="student-mark-organizer.html">Open Website</a><a class="button secondary" href="student-mark-organizer.c" download="student-mark-organizer.c">Download source code</a></div>
+<p class="project-note">Original C project with a browser-based website supporting up to 100 records and local storage.</p>
+</div>
+<div class="project-features"><h4>Key features</h4><ul>
+<li>Add, display, update and delete student records</li>
+<li>Validate roll numbers, names and marks</li>
+<li>Calculate grades, ranks and tied top performers</li>
+<li>Search by roll number with binary search</li>
+<li>Sort marks and roll numbers with bubble and selection sort</li>
+<li>Calculate average, highest, lowest and pass/fail statistics</li>
+</ul></div>
+</article>
+</section>
+<section id="contact" class="section shell contact">
+<div><p class="eyebrow"><span class="rule"></span> CONTACT</p><h2>Let's connect.</h2><p>Contact details and professional links will be added soon.</p></div><a class="button secondary" href="#home">Back to top</a>
+</section>
+</main>
+<footer class="shell"><a class="monogram" href="#home">MH<span>.</span></a><p>© <span id="year">2026</span> Muhit Hasan</p><span>Personal portfolio</span></footer>
+<script src="script.js"></script>
 </body>
 </html>
