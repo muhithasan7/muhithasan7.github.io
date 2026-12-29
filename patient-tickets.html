@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patient Ticket System</title>
+<meta name="claude:search" content="A patient ticket queue app with a demo login. Staff issue tickets, serve urgent and critical patients first, look up a ticket by ID, view queues and history, and undo the last serve. Also known as a hospital token system.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5a6780;--line:#cfd8e6;--main:#1d4ed8;--on:#fff;--crit:#c62828;--urg:#a85d00;--ok:#217a4b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1524;--card:#172136;--ink:#e8eefb;--mute:#9fadc8;--line:#2c3a57;--main:#8ab0ff;--on:#0e1524;--crit:#ff8a80;--urg:#ffc266;--ok:#72d6a0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1524;--card:#172136;--ink:#e8eefb;--mute:#9fadc8;--line:#2c3a57;--main:#8ab0ff;--on:#0e1524;--crit:#ff8a80;--urg:#ffc266;--ok:#72d6a0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px}
+h1{font-size:1.6rem;margin:0 0 16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.login{max-width:340px;margin:8vh auto}
+input,select,button{font:inherit;padding:10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+.go{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row input{flex:1 1 170px}
+.stack{display:grid;gap:10px}
+.tabs button[aria-pressed="true"]{border-color:var(--main);color:var(--main);font-weight:700}
+.tk{display:flex;gap:14px;align-items:center;border-bottom:1px dashed var(--line);padding:10px 0}
+.num{font-size:1.5rem;font-weight:700;min-width:70px}
+.tk div{flex:1;min-width:0;overflow-wrap:anywhere}
+small{color:var(--mute)}
+.s2{color:var(--crit)}.s1{color:var(--urg)}.s0{color:var(--ok)}
+[hidden]{display:none!important}
+:root{--bg:#eef7f7;--main:#0f766e;--line:#c5dedc}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a1b;--card:#122627;--main:#5ed3c6;--line:#264547}}
+:root[data-theme="dark"]{--bg:#0b1a1b;--card:#122627;--main:#5ed3c6;--line:#264547}
+.brand{background:var(--main);color:var(--on);border-radius:10px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand h1{margin:0}
+.box{border-top:3px solid var(--main)}
+select{max-width:100%}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.slip{text-align:center;border:2px dashed var(--main)}.slip pre{font:inherit;white-space:pre-wrap}.big{font-size:2.6rem;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<form id="login" class="box login stack">
+  <h1><span class="s2">✚</span> Consultant Hospital</h1><small>Staff login</small>
+  <input id="user" placeholder="Username" aria-label="Username" required>
+  <input id="pass" type="password" placeholder="Password" aria-label="Password" required>
+  <button class="go">Log in</button>
+  <small id="err" role="alert">Demo: admin / admin123</small>
+</form>
+
+<div id="app" hidden>
+  <header class="brand"><div><h1>✚ Consultant Hospital</h1>Patient ticket counter</div><button id="out">Log out</button></header>
+  <form id="issue" class="box row">
+    <input id="name" placeholder="Patient name" aria-label="Patient name" maxlength="49" required>
+    <select id="dept" aria-label="Department"></select>
+    <select id="svc" aria-label="Service"></select>
+    <select id="sev" aria-label="Severity"><option value="0">Routine</option><option value="1">Urgent</option><option value="2">Critical</option></select>
+    <select id="doc" aria-label="Doctor"></select>
+    <input id="date" type="date" aria-label="Date" required>
+    <select id="time" aria-label="Time"></select>
+    <button class="go">Issue ticket</button>
+  </form>
+  <div id="slip" class="box slip" hidden>
+    <div class="big" id="sid"></div><pre id="stext"></pre>
+    <button id="get" class="go">Collect ticket</button> <button id="close">Close</button>
+    <p><small id="snote">Show this ticket ID at the counter.</small></p>
+  </div>
+  <div class="box row">
+    <button id="serve" class="go">Serve next</button>
+    <button id="undo">Undo last serve</button>
+    <input id="find" type="number" placeholder="Ticket ID" aria-label="Ticket ID">
+    <button id="look">Look up</button>
+    <div id="msg" role="status" style="width:100%"></div>
+  </div>
+  <div class="row tabs" id="tabs"></div>
+  <div class="box" id="list"></div>
+  <div class="box"><h2>Doctor schedule</h2><small>Sample names and times. Replace with the real roster.</small><div style="overflow-x:auto"><table id="roster"></table></div></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), SEV=['Routine','Urgent','Critical'], KEY='tickets-v1';
+let db={t:[],undo:[]}, view=0, logged=false;
+const DEPTS={
+'Cardiology':['Consultation','ECG','Echocardiogram','Stress test (ETT)','Holter monitor','Angiogram','Angioplasty / stent','Pacemaker clinic','CCU admission','Cardiac rehab'],
+'Emergency':['Triage','Trauma care','Ambulance arrival'],
+'Outpatient':['General consultation','Follow-up'],
+'Medicine':['Consultation','Diabetes clinic'],
+'Surgery':['Consultation','Pre-op check','Dressing'],
+'Neurology':['Consultation','EEG'],
+'Orthopaedics':['Consultation','Plaster room','Physiotherapy'],
+'Gynaecology & Obstetrics':['Consultation','Antenatal check'],
+'Paediatrics':['Consultation','Vaccination'],
+'ENT':['Consultation','Hearing test'],
+'Eye':['Consultation','Vision test'],
+'Dermatology':['Consultation'],
+'Nephrology':['Consultation','Dialysis'],
+'Gastroenterology':['Consultation','Endoscopy'],
+'Oncology':['Consultation','Chemotherapy'],
+'Psychiatry':['Consultation','Counselling'],
+'Dental':['Consultation','Extraction'],
+'Radiology':['X-ray','Ultrasound','CT scan','MRI'],
+'Pathology':['Blood test','Urine test']};
+const opts=a=>a.map(x=>new Option(x));
+const DOCS={'Emergency':[['Dr. Arif (sample), Emergency officer',8,14],['Dr. Nusrat (sample), Emergency officer',14,20],['Dr. Kamal (sample), Night emergency',20,32],['Dr. Farhana (sample), Cardiologist on call',0,24],['Dr. Sajid (sample), Surgeon on call',0,24],['Dr. Rumana (sample), Neurologist on call',0,24]],
+'Cardiology':[['Prof. Rahman (sample), Senior consultant',10,13],['Dr. Sultana (sample), Consultant',15,18],['Dr. Hasan (sample), Interventional cardiologist',18,21]]};
+let n=1;
+for(const d of Object.keys(DEPTS)) if(!DOCS[d]) DOCS[d]=[[`${d} consultant ${n++} (sample)`,9,13],[`${d} consultant ${n++} (sample)`,16,20]];
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const hours=d=>d[2]-d[1]===24?'24 hours':hm(d[1]*60)+' to '+hm(d[2]*60);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const times=()=>{
+  const d=DOCS[$('dept').value][$('doc').selectedIndex]; let a=[];
+  if($('dept').value==='Emergency') a=['Immediately'];
+  else for(let m=d[1]*60;m<d[2]*60;m+=15) a.push(hm(m));
+  if(a[0]!=='Immediately') a=a.filter(x=>!db.t.some(t=>!t.served&&t.doc===d[0]&&t.date===$('date').value&&t.time===x));
+  $('time').replaceChildren(...opts(a.length?a:['Fully booked']));
+};
+const fill=()=>{const k=$('dept').value;
+  $('svc').replaceChildren(...opts(DEPTS[k])); $('doc').replaceChildren(...opts(DOCS[k].map(d=>d[0]))); if(!$('date').value)$('date').value=today(); times();};
+$('doc').onchange=$('date').onchange=times;
+$('dept').replaceChildren(...opts(Object.keys(DEPTS))); $('dept').onchange=fill; fill();
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const waiting=()=>db.t.filter(t=>!t.served);
+const emergency=()=>waiting().filter(t=>t.sev>0).sort((a,b)=>b.sev-a.sev||a.id-b.id);
+const routine=()=>waiting().filter(t=>t.sev===0);
+const views=[['Emergency queue',emergency],['Routine queue',routine],['History',()=>db.t],
+  ['Sorted by name',()=>[...db.t].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:a.id-b.id)]];
+const label=t=>`#${t.id} ${t.name}, ${t.dept}, ${SEV[t.sev]}`;
+
+function row(t){
+  const r=document.createElement('div'), n=document.createElement('span'), d=document.createElement('div'),
+    b=document.createElement('b'), s=document.createElement('small');
+  r.className='tk'; n.className='num s'+t.sev; n.textContent=t.id;
+  b.textContent=t.name; s.textContent=`${t.dept} | ${SEV[t.sev]} | ${t.served?'Served':'Waiting'}`;
+  if(t.doc) s.textContent+=` | ${t.doc} | ${t.date} ${t.time}`;
+  const c=document.createElement('button'); c.textContent='Ticket'; c.onclick=()=>{show(t);$('slip').scrollIntoView()};
+  d.append(b,document.createElement('br'),s); r.append(n,d,c); return r;
+}
+let current=null, downloads=null;
+window.claude?.use('downloads').then(x=>downloads=x);
+const slipText=t=>`Consultant Hospital\nTicket ID: ${t.id}\nPatient: ${t.name}\nDepartment: ${t.dept}\nDoctor: ${t.doc||'-'}\nTime: ${t.date||''} ${t.time||'-'}\nSeverity: ${SEV[t.sev]}`;
+function show(t){current=t; $('sid').textContent=t.id; $('stext').textContent=slipText(t); $('slip').hidden=false;}
+$('close').onclick=()=>$('slip').hidden=true;
+$('get').onclick=async()=>{
+  const filename=`ticket-${current.id}.txt`, data=slipText(current);
+  try{
+    if(downloads) await downloads.save({filename,data});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
+  }catch(e){$('snote').textContent='Could not save. Take a screenshot of this ticket.'}
+};
+$('roster').innerHTML='<tr><th>Department</th><th>Doctor</th><th>Time</th></tr>'+['Emergency','Cardiology',...Object.keys(DEPTS).filter(d=>d!=='Emergency'&&d!=='Cardiology')].flatMap(k=>DOCS[k].map(d=>`<tr><td>${k}</td><td>${d[0]}</td><td>${hours(d)}</td></tr>`)).join('');
+function draw(){
+  times();
+  $('login').hidden=logged; $('app').hidden=!logged;
+  $('tabs').replaceChildren(...views.map(([name,get],i)=>{
+    const b=document.createElement('button');
+    b.textContent=`${name} (${get().length})`; b.setAttribute('aria-pressed',i===view);
+    b.onclick=()=>{view=i;draw()}; return b;
+  }));
+  const items=views[view][1]();
+  $('list').replaceChildren(...items.map(row));
+  if(!items.length) $('list').textContent='No tickets here yet.';
+}
+$('login').onsubmit=e=>{
+  e.preventDefault();
+  logged=$('user').value==='admin'&&$('pass').value==='admin123';
+  $('err').textContent=logged?'Demo: admin / admin123':'Wrong username or password. Try admin / admin123.';
+  $('pass').value=''; draw();
+};
+$('out').onclick=()=>{logged=false;draw()};
+$('issue').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(), dept=$('dept').value+' - '+$('svc').value;
+  if(!name){$('msg').textContent='Enter the patient name.';return}
+  if($('time').value==='Fully booked'){$('msg').textContent='That doctor is fully booked. Pick another date or doctor.';return}
+  const t={id:1001+db.t.length,name,dept,doc:$('doc').value,date:$('date').value,time:$('time').value,sev:+$('sev').value,served:false};
+  db.t.push(t); save(); e.target.reset(); fill(); $('msg').textContent='Issued '+label(t); show(t); draw();
+};
+$('serve').onclick=()=>{
+  const t=emergency()[0]||routine()[0];
+  if(t){t.served=true;db.undo.push(t.id);save()}
+  $('msg').textContent=t?'Now serving '+label(t):'No patients waiting.'; draw();
+};
+$('undo').onclick=()=>{
+  const id=db.undo.pop(), t=db.t.find(x=>x.id===id);
+  if(t){t.served=false;save()}
+  $('msg').textContent=t?'Returned to waiting: '+label(t):'Nothing to undo.'; draw();
+};
+$('look').onclick=()=>{
+  const t=waiting().find(x=>x.id===+$('find').value);
+  if(t)show(t); $('msg').textContent=t?'Found '+label(t):'No active ticket with that ID. It may already be served.';
+};
+draw();
+</script>
+</body>
+</html>
