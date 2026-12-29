@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .project-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:32px;align-items:start}
-.project-card h3{font-size:clamp(23px,3vw,30px);line-height:1.16;letter-spacing:-.035em;margin:8px 0 14px}
+.project-card + .project-card{margin-top:18px}.project-card h3{font-size:clamp(23px,3vw,30px);line-height:1.16;letter-spacing:-.035em;margin:8px 0 14px}
 .project-card p{color:var(--muted);margin:0 0 18px}.project-card .project-type{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em;margin:0}
 .project-tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.project-tags span{border:1px solid #3b5279;background:#15233a;color:#b9d1ff;font-size:13px;padding:4px 9px;border-radius:5px}
 .project-card .project-actions{display:flex;gap:12px;flex-wrap:wrap}.project-features{border-left:1px solid var(--line);padding-left:26px}.project-features h4{font-size:16px;margin:0 0 12px}.project-features ul{margin:0;padding-left:19px;color:var(--muted);font-size:15px}.project-features li{margin-bottom:8px}.project-card .project-note{font-size:13px;margin:14px 0 0}
@@ -81,6 +81,24 @@
 <li>Look up active tickets using a hash table</li>
 <li>Track visit history and sort tickets by patient name</li>
 <li>Undo the last service action using a stack</li>
+</ul></div>
+</article>
+<article class="project-card">
+<div>
+<p class="project-type">Academic Project · C Programming</p>
+<h3>Student Mark Organizer</h3>
+<p>A menu-driven C application for organizing student records, calculating grades, ranking academic performance, and retrieving and updating marks using fundamental searching and sorting algorithms.</p>
+<div class="project-tags"><span>C</span><span>Structures</span><span>Arrays</span><span>Linear Search</span><span>Binary Search</span><span>Bubble Sort</span><span>Selection Sort</span></div>
+<div class="project-actions"><a class="button primary" href="student-mark-organizer.c" download="student-mark-organizer.c">Download source code</a></div>
+<p class="project-note">Academic command-line application; supports up to 100 records in memory during execution.</p>
+</div>
+<div class="project-features"><h4>Key features</h4><ul>
+<li>Add, display, update and delete student records</li>
+<li>Validate roll numbers, names and marks</li>
+<li>Calculate grades, ranks and tied top performers</li>
+<li>Search by roll number with binary search</li>
+<li>Sort marks and roll numbers with bubble and selection sort</li>
+<li>Calculate average, highest, lowest and pass/fail statistics</li>
 </ul></div>
 </article>
 </section>
