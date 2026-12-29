@@ -7,6 +7,14 @@
 <meta name="description" content="Muhit Hasan — Computer Science & Engineering student at Daffodil International University.">
 <title>Muhit Hasan | Portfolio</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:32px;align-items:start}
+.project-card h3{font-size:clamp(23px,3vw,30px);line-height:1.16;letter-spacing:-.035em;margin:8px 0 14px}
+.project-card p{color:var(--muted);margin:0 0 18px}.project-card .project-type{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em;margin:0}
+.project-tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.project-tags span{border:1px solid #3b5279;background:#15233a;color:#b9d1ff;font-size:13px;padding:4px 9px;border-radius:5px}
+.project-card .project-actions{display:flex;gap:12px;flex-wrap:wrap}.project-features{border-left:1px solid var(--line);padding-left:26px}.project-features h4{font-size:16px;margin:0 0 12px}.project-features ul{margin:0;padding-left:19px;color:var(--muted);font-size:15px}.project-features li{margin-bottom:8px}.project-card .project-note{font-size:13px;margin:14px 0 0}
+@media(max-width:700px){.project-card{grid-template-columns:1fr;gap:24px}.project-features{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+</style>
 </head>
 <body>
 <header class="header">
@@ -57,7 +65,24 @@
 </section>
 <section id="projects" class="section shell compact">
 <p class="eyebrow"><span class="rule"></span> PROJECTS</p><h2>Selected work.</h2>
-<div class="empty-state"><p>Academic and personal projects will be added here.</p></div>
+<article class="project-card">
+<div>
+<p class="project-type">Academic Project · C Programming</p>
+<h3>Patient Ticket Management System</h3>
+<p>A command-line application demonstrating how data structures can organize patient tickets, manage routine and priority queues, and maintain visit records.</p>
+<div class="project-tags"><span>C</span><span>Queue</span><span>Priority Queue</span><span>Hash Table</span><span>Linked List</span><span>Stack</span><span>BST</span></div>
+<div class="project-actions"><a class="button primary" href="patient-ticket.c" download="patient-ticket.c">Download source code</a></div>
+<p class="project-note">Academic simulation; not intended for clinical use. Data is stored in memory during execution.</p>
+</div>
+<div class="project-features"><h4>Key features</h4><ul>
+<li>Generate unique patient ticket IDs</li>
+<li>Handle routine tickets in FIFO order</li>
+<li>Prioritize urgent and critical tickets with a max heap</li>
+<li>Look up active tickets using a hash table</li>
+<li>Track visit history and sort tickets by patient name</li>
+<li>Undo the last service action using a stack</li>
+</ul></div>
+</article>
 </section>
 <section id="contact" class="section shell contact">
 <div><p class="eyebrow"><span class="rule"></span> CONTACT</p><h2>Let's connect.</h2><p>Contact details and professional links will be added soon.</p></div><a class="button secondary" href="#home">Back to top</a>
